@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    env_file:
+      - .env
+    volumes:
+      - db:/var/lib/postgresql
+    environment:
+      - POSTGRES_USERNAME=${DB_USERNAME} 
+      - POSTGRES_PASSWORD=${DB_PASSWORD} 
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - 5432:5432
+    networks:
+      - kube-labs-network
+    
+  api:
+    build:
+      context: .
+    container_name: kube-labs-api
+    env_file:
+      - .env
+    ports:
+      - 3000:3000
+    networks:
+      - kube-labs-network
+    depends_on:
+      - postgres
+
+networks:
+  kube-labs-network:
+    driver: bridge
+
+volumes:
+  db:
+    name: kube-labs-db
+    driver: local

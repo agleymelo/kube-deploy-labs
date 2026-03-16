@@ -2,20 +2,21 @@ apiVersion: apps/v1
 kind: Deployment
 
 metadata:
-  name: api
+  name: kube-labs-api
+  namespace: api
 
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: api
+      app: kube-labs-api
   template:
     metadata:
       labels:
-        app: api
+        app: kube-labs-api
     spec:
       containers:
-        - name: app
+        - name: kube-labs-api
           image: agleylson/kube-labs:v1
           imagePullPolicy: IfNotPresent
           ports:

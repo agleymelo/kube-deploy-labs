@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: kube-labs-db
+  namespace: db
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-labs-db
+  template:
+    metadata:
+      labels:
+        app: kube-labs-db
+    spec:
+      containers:
+        - name: kube-labs-db
+          image: postgres:16
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5432
+          env:
+            - name: DB_HOST
+              value: postgres
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgres
+            - name: POSTGRES_DB
+              value: kube-labs-db
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
