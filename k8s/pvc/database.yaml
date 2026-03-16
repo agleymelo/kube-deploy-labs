@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+
+metadata:
+  name: kube-labs-pvc
+  namespace: db
+
+spec:
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: standard
+  accessModes:
+    - ReadWriteOnce
+  selector:
+    matchLabels:
+      name: kube-labs-pv
