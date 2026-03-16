@@ -9,11 +9,11 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: kube-labs-db
+      database: kube-labs-db
   template:
     metadata:
       labels:
-        app: kube-labs-db
+        database: kube-labs-db
     spec:
       containers:
         - name: kube-labs-db
@@ -22,17 +22,7 @@ spec:
           ports:
             - containerPort: 5432
           env:
-            - name: POSTGRES_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: kube-labs-secret-db
-                  key: POSTGRES_HOST
-            - name: POSTGRES_PORT
-              valueFrom:
-                secretKeyRef:
-                  name: kube-labs-secret-db
-                  key: POSTGRES_PORT
-            - name: POSTGRES_USERNAME
+            - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
                   name: kube-labs-secret-db
