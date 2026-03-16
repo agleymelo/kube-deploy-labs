@@ -22,14 +22,31 @@ spec:
           ports:
             - containerPort: 5432
           env:
-            - name: DB_HOST
-              value: postgres
-            - name: POSTGRES_USER
-              value: postgres
+            - name: POSTGRES_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: kube-labs-secret-db
+                  key: POSTGRES_HOST
+            - name: POSTGRES_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: kube-labs-secret-db
+                  key: POSTGRES_PORT
+            - name: POSTGRES_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: kube-labs-secret-db
+                  key: POSTGRES_USERNAME
             - name: POSTGRES_PASSWORD
-              value: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: kube-labs-secret-db
+                  key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
-              value: kube-labs-db
+              valueFrom:
+                secretKeyRef:
+                  name: kube-labs-secret-db
+                  key: POSTGRES_DB
           resources:
             requests:
               cpu: 100m
