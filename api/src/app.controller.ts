@@ -27,4 +27,12 @@ export class AppController {
     const data = repository.create({ content });
     return repository.save(data);
   }
+
+  @Get('/data')
+  async listData(): Promise<Data[]> {
+    const repository = this.dataSource.getRepository(Data);
+    return repository.find({
+      order: { createdAt: 'DESC' },
+    });
+  }
 }

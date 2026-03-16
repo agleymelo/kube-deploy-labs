@@ -5,9 +5,10 @@ metadata:
   name: kube-labs-api-svc
 
 spec:
-  type: ClusterIP
+  type: NodePort
   selector:
     app: kube-labs-api
   ports:
     - port: 80
       targetPort: 3000
+      nodePort: 30080
