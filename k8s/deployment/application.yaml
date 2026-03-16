@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: kube-labs-api
-          image: agleylson/kube-labs:v3
+          image: agleylson/kube-labs:v4
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000

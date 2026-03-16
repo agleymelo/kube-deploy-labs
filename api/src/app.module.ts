@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { HealthController } from './health/health.controller';
 import { HealthService } from './health/health.service';
+import { Data } from './data.entity';
 
 @Module({
   imports: [
@@ -18,8 +19,8 @@ import { HealthService } from './health/health.service';
       username: process.env.POSTGRES_USERNAME,
       password: process.env.POSTGRES_PASSWORD,
       database: process.env.POSTGRES_DB,
-      entities: [],
-      synchronize: process.env.NODE_ENV === 'development',
+      entities: [Data],
+      synchronize: true,
     }),
   ],
   controllers: [AppController, HealthController],
